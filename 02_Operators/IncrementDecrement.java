@@ -10,7 +10,7 @@ public class IncrementDecrement {
         int result2 =num2++;
         System.out.println("Post increment : " +result2);
 
-        //Decerement
+        //Decrement
         int num3=7;
         int result3 =--num3;
         System.out.println("Pre decrement : " +result3);
