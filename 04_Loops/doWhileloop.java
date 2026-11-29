@@ -6,6 +6,6 @@ public class doWhileloop {
         do{
             System.out.println(i);
             i++;
-        }while(i <= 5);
+        }while(i <= 5); //output : 5
     }
 }
