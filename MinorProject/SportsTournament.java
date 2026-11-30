@@ -54,6 +54,7 @@ public class SportsTournament {
 
     // Display Teams
     static void displayTeams(Team[] arr, int n) {
+
         if (n == 0) {
             System.out.println("No teams available!");
             return;
@@ -76,10 +77,12 @@ public class SportsTournament {
 
     // Update Match Result
     static void updateResult() {
+
         System.out.print("Enter Team Name: ");
         String name = sc.nextLine();
 
         for (int i = 0; i < count; i++) {
+
             if (teams[i].name.equalsIgnoreCase(name)) {
 
                 System.out.print("Enter result (win/loss/draw): ");
@@ -121,7 +124,7 @@ public class SportsTournament {
         arr[j] = temp;
     }
 
-    // Heapify using Min Heap
+    // Heapify
     static void heapify(Team[] arr, int n, int i) {
 
         int smallest = i;
@@ -144,7 +147,7 @@ public class SportsTournament {
         }
     }
 
-    // Heap Sort - Highest Points First
+    // Heap Sort
     static void heapSort(Team[] arr, int n) {
 
         for (int i = n / 2 - 1; i >= 0; i--) {
@@ -157,7 +160,38 @@ public class SportsTournament {
         }
     }
 
-    // Display Heap Ranking
+    // Quick Sort
+    static void quickSort(Team[] arr, int low, int high) {
+
+        if (low < high) {
+
+            int pi = partition(arr, low, high);
+
+            quickSort(arr, low, pi - 1);
+            quickSort(arr, pi + 1, high);
+        }
+    }
+
+    // Partition
+    static int partition(Team[] arr, int low, int high) {
+
+        int pivot = arr[high].points;
+        int i = low - 1;
+
+        for (int j = low; j < high; j++) {
+
+            if (arr[j].points >= pivot) {
+                i++;
+                swap(arr, i, j);
+            }
+        }
+
+        swap(arr, i + 1, high);
+
+        return i + 1;
+    }
+
+    // Heap Sort Leaderboard
     static void showHeapRanking() {
 
         Team[] copy = copyTeams();
@@ -169,6 +203,19 @@ public class SportsTournament {
         displayTeams(copy, count);
     }
 
+    // Quick Sort Leaderboard
+    static void showQuickRanking() {
+
+        Team[] copy = copyTeams();
+
+        quickSort(copy, 0, count - 1);
+
+        System.out.println("\n===== QUICK SORT LEADERBOARD =====");
+
+        displayTeams(copy, count);
+    }
+
+    // Main Method
     public static void main(String[] args) {
 
         while (true) {
@@ -178,10 +225,11 @@ public class SportsTournament {
             System.out.println("================================");
 
             System.out.println("1. Add Team");
-            System.out.println("2. Display Teams");
+            System.out.println("2. Display All Teams");
             System.out.println("3. Update Match Result");
             System.out.println("4. Heap Sort Ranking");
-            System.out.println("5. Exit");
+            System.out.println("5. Quick Sort Ranking");
+            System.out.println("6. Exit");
 
             System.out.print("Enter Your Choice: ");
 
@@ -213,7 +261,11 @@ public class SportsTournament {
                     break;
 
                 case 5:
-                    System.out.println("Thank you!");
+                    showQuickRanking();
+                    break;
+
+                case 6:
+                    System.out.println("Thank you for using Sports Tournament Ranking System!");
                     return;
 
                 default:
